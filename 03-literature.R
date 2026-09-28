@@ -347,7 +347,7 @@ worker_4 <-read.delim("HCCP_Work_4th.txt", header = T)
 company_4 <-read.delim("HCCP_Head_4th.txt", header = T, fileEncoding="utf16")
 
 
-worker_3 %>% 
+worker_3 %/%
   count(W3_id1)
 worker_3 %>% 
   count(W3_id2)
@@ -408,17 +408,23 @@ company_4_se %>%
 
 #데이터 결합
 company_3_se %>% 
-  full_join(company_4_se, c("c3_id1"="c4_id1")) -> company_full
+  full_join(company_4_se, c("c3_id1"="c4_id1")) ->company_full
 
 #key 변수 확인
 company_full %>% 
-  count(c3_id1)
+  count(c3_ind1)
 
-#연도별 기업 현황 확인
+#전체변수 종류 확인
+names(company_full)
+
+#연도별 기업 현황 확인:1번 방법
 company_full %>% 
   group_by(c3_ind1, c4_ind1) %>% 
   summarise(count=n())
-  count(c3_ind1, c4_id1)
+
+#연도별 기업 현황 확인:2번 방법
+company_full %>% 
+  count(c3_ind1, c4_ind1)
 
 
 company_3_se %>% 
